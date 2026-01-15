@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hands-On Robotics Learning for Kids</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            color: white;
+            padding: 2rem 1.5rem;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        header p {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 1.5rem;
+        }
+        
+        section {
+            margin-bottom: 2.5rem;
+        }
+        
+        h2 {
+            color: #1e40af;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #1e40af;
+        }
+        
+        h3 {
+            color: #1e3a8a;
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+        
+        ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .highlight-box {
+            background-color: #eff6ff;
+            border-left: 4px solid #1e40af;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+        
+        /* SaaS-style pricing card layout */
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .project-card {
+            background-color: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(30, 64, 175, 0.15);
+            border-color: #1e40af;
+        }
+        
+        .project-card h4 {
+            color: #1e3a8a;
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .badge {
+            display: inline-block;
+            background-color: #1e40af;
+            color: white;
+            padding: 0.35rem 0.85rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        
+        .project-card p {
+            text-align: left;
+            font-size: 0.95rem;
+            color: #4b5563;
+            margin-bottom: 1rem;
+        }
+        
+        .project-card ul {
+            text-align: left;
+            margin-left: 1.25rem;
+            flex-grow: 1;
+        }
+        
+        .project-card li {
+            font-size: 0.9rem;
+            color: #374151;
+            margin-bottom: 0.6rem;
+        }
+        
+        .cta-section {
+            background-color: #eff6ff;
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+        
+        .cta-section h3 {
+            color: #1e40af;
+            margin-top: 0;
+        }
+        
+        .schedule-info {
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .schedule-info strong {
+            color: #1e3a8a;
+        }
+        
+        .footnote {
+            font-size: 0.85rem;
+            color: #6b7280;
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+        
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+            
+            header p {
+                font-size: 0.9rem;
+            }
+            
+            .content {
+                padding: 1rem;
+            }
+            
+            h2 {
+                font-size: 1.3rem;
+            }
+            
+            .projects-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 Hands-On Robotics Learning</h1>
+            <p>Real robots, real engineering, real learning</p>
+        </header>
+        
+        <div class="content">
+            <section>
+                <p>Welcome! This is a community-based learning opportunity for children interested in exploring real-world robotics and engineering. Unlike typical LEGO or block-based programs, students will work with actual electronic components, build functioning robots from scratch, and learn the fundamentals that professional engineers use.</p>
+            </section>
+            
+            <section>
+                <h2>What Makes This Different</h2>
+                <p>Many robotics programs focus on pre-built kits and visual programming, which are great starting points but often don't teach how robots truly work. Our approach goes deeper, introducing children to the foundations of real robotics in an age-appropriate, hands-on way.</p>
+                
+                <h3>Real-World Engineering Fundamentals</h3>
+                <p>Students learn the "why" behind robotics, not just the "how":</p>
+                <ul>
+                    <li><strong>Basic electronics:</strong> Resistors, capacitors, voltage, current, and circuits</li>
+                    <li><strong>Microcontrollers and sensors:</strong> How robots sense and respond to their environment</li>
+                    <li><strong>Practical tools:</strong> Using multimeters to measure, test, and troubleshoot</li>
+                    <li><strong>Hands-on skills:</strong> Soldering, wiring, and assembly (age-appropriate and supervised)</li>
+                </ul>
+                
+                <h3>Learning Through Building and Debugging</h3>
+                <p>Real robotics isn't about everything working perfectly the first time. Students develop critical engineering skills:</p>
+                <ul>
+                    <li>Building and wiring circuits from components</li>
+                    <li>Programming and flashing code to microcontrollers</li>
+                    <li>Debugging both hardware and software issues</li>
+                    <li>Understanding <em>why</em> something isn't working and how to fix it</li>
+                </ul>
+                <p>This process teaches patience, logical thinking, and resilience—skills that extend far beyond robotics.</p>
+                
+                <h3>Creativity and Problem Solving</h3>
+                <p>Rather than following rigid instructions, students are encouraged to experiment with different designs, explore multiple solutions, and approach challenges creatively. There's no single "correct" robot—only better ideas through exploration and iteration.</p>
+                
+                <h3>Building a Learning Community</h3>
+                <p>Learning is more powerful when shared. Classes bring together students of different ages where older learners naturally mentor younger ones, teamwork is encouraged, and like-minded kids form friendships around curiosity and creativity.</p>
+            </section>
+            
+            <section>
+                <h2>Learning Journey & Curriculum</h2>
+                
+                <div class="highlight-box">
+                    <strong>Progressive Learning Path:</strong> The program is designed as a long-term journey, starting with beginner-friendly fundamentals and gradually building toward more advanced projects. Each session builds on previous knowledge, ensuring continuous growth and deeper understanding.
+                </div>
+                
+                <div class="projects-container">
+                    <div class="project-card">
+                        <h4>Basic Track</h4>
+                        <p>Perfect for beginners with little to no prior robotics experience</p>
+
+                        <div style="text-align: left; margin-top: 1rem;">
+                            <p style="margin-bottom: 0.5rem;"><strong>Project 1: Line Follower Robot</strong></p>
+                            <ul>
+                                <li>Learn basic soldering techniques (supervised)</li>
+                                <li>Understand how infrared sensors detect lines</li>
+                                <li>Wire motors and control circuits</li>
+                                <li>Program the robot to follow a track autonomously</li>
+                            </ul>
+
+                            <p style="margin-bottom: 0.5rem; margin-top: 1rem;"><strong>Project 2: Obstacle Avoidance Robot</strong></p>
+                            <ul>
+                                <li>Work with ultrasonic distance sensors</li>
+                                <li>Learn about actuators and motor control</li>
+                                <li>Program navigation logic and decision-making</li>
+                                <li>Understand how real-world robots navigate spaces</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <h4>Advanced Track</h4>
+                        <p>For students who complete the basic track and want to explore professional-grade robotics tools</p>
+
+                        <ul style="margin-top: 1rem;">
+                            <li><strong>ROS 2 (Robot Operating System):</strong> Industry-standard framework used in research and commercial robotics</li>
+                            <li><strong>Raspberry Pi Projects:</strong> Work with powerful single-board computers for advanced control</li>
+                            <li><strong>Image Processing:</strong> Give robots the ability to "see" and interpret visual data</li>
+                            <li><strong>Sensor Fusion:</strong> Combine multiple sensors for more intelligent robot behavior</li>
+                            <li><strong>Wireless Communication:</strong> Build robots that can communicate and work together</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p style="font-style: italic; color: #666; margin-top: 1rem;">The Advanced Track is available for students who demonstrate readiness and continued interest after completing the Basic Track.</p>
+            </section>
+            
+            <section>
+                <h2>Session Structure & Commitment</h2>
+                
+                <h3>How It Works</h3>
+                <ul>
+                    <li><strong>Minimum Commitment:</strong> 10 sessions</li>
+                </ul>
+
+                <div class="schedule-info">
+                    <p style="margin-bottom: 0.5rem;"><strong>Current Batch Schedule:</strong></p>
+                    <ul style="margin-left: 1.5rem; margin-bottom: 0;">
+                        <li><strong>Batch 1:</strong> Wednesdays, 6:00 PM - 7:30 PM EST</li>
+                        <li><strong>Batch 2:</strong> Thursdays, 6:00 PM - 7:30 PM EST</li>
+                    </ul>
+                    <p class="footnote">* A third batch may be considered depending on enrollment numbers.</p>
+                </div>
+                
+                <div class="highlight-box">
+                    <h4 style="margin-top: 0; color: #1e40af;">Why a 10-Session Minimum?</h4>
+                    <p>Robotics is not a one-day activity—it's a progressive, hands-on engineering discipline that takes time to understand and enjoy. Concepts like electronics, sensors, programming, and debugging need repetition, practice, and continuity.</p>
+                    <p>A minimum commitment ensures that students:</p>
+                    <ul>
+                        <li>Build a strong foundation instead of surface-level exposure</li>
+                        <li>Have enough time to experiment, make mistakes, and learn</li>
+                        <li>Progress naturally from beginner concepts to more advanced projects</li>
+                        <li>Gain confidence by completing meaningful, working robots</li>
+                    </ul>
+                    <p style="margin-bottom: 0;">This structure allows learning to happen at the right pace—without rushing or overwhelming students.</p>
+                </div>
+                
+                <h3>What's Included</h3>
+                <p><strong>There are no additional material or equipment costs.</strong></p>
+                <p>All sessions include:</p>
+                <ul>
+                    <li>All required robotics parts and components</li>
+                    <li>Microcontrollers, sensors, motors, and electronics</li>
+                    <li>Tools such as multimeters and soldering equipment (supervised use)</li>
+                    <li>Project materials needed for each session</li>
+                    <li>Guided instruction and hands-on support</li>
+                </ul>
+                <p>Parents do not need to purchase kits or additional hardware.</p>
+            </section>
+            
+            <section>
+                <h2>About Me</h2>
+                <p>My journey into robotics began with building an RC car from sourced parts, followed by a home-built drone. Watching it take flight confirmed that robotics was my lifelong passion.</p>
+
+                <ul>
+                    <li><strong>M.S. in Mechatronics</strong> from FH Aachen University, Germany</li>
+                    <li>Research with <strong>MASCOR (Mobile Autonomous and Cognitive Robotics)</strong> group</li>
+                    <li>Organized and taught <strong>ROS Summer Schools</strong> for international students</li>
+                    <li>Engineer at <strong>Robert Bosch GmbH</strong> working on driver assistance systems</li>
+                    <li>Patent holder for driver-assistance technology</li>
+                    <li>Experience teaching mathematics, physics, and robotics to diverse age groups</li>
+                </ul>
+
+                <p>I believe complex topics can be made intuitive and enjoyable when taught the right way. My goal is to provide hands-on learning where students build, experiment, and understand how robots actually work—developing curiosity, confidence, and problem-solving skills along the way.</p>
+            </section>
+            
+            <div class="cta-section">
+                <h3>Interested in Joining?</h3>
+                <p>If you'd like to learn more or enroll your child in the robotics program, please reach out via the WhatsApp group. We'll answer any questions and discuss next steps.</p>
+                <p style="margin-top: 1rem; font-size: 0.95rem; color: #666;">This is a community learning initiative focused on sharing knowledge and building young engineers' skills in a supportive, hands-on environment.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
